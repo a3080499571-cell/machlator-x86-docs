@@ -1,7 +1,7 @@
 # 我们是怎么移植的 · 移植讲解
 
 > 面向：一个第一次看这个项目的人，或者一个 AI。读完这篇应该能画出整条链路、说出每层在干什么、为什么这么切。
-> 细节：源码全文 [FULL-SOURCE.md](<FULL-SOURCE.md>)；进度 [PROGRESS.md](<PROGRESS.md>)；位置 [SOURCES.md](<SOURCES.md>)。
+> 细节：源码树在本仓库 `runtime/third_party/aarchx/` 与 `runtime/x86/`；进度 [PROGRESS.md](<PROGRESS.md>)；位置 [SOURCES.md](<SOURCES.md>)。
 
 ---
 
@@ -322,14 +322,12 @@ write(2, ...)  → 看到 "hello from x86_64 on Android"
 |---|---|
 | **PORTING.md**（本文） | ① §8 的 ✅/❌ 清单里把那一条挪过去 ② 如果是**新的接口点 / 新机制**：在 §4 加一小节或扩写 ③ 有新坑：加进 §7 表 ④ 有新的"为什么这么选"：加进 §6 决策表 ⑤ 新文件：加进 §9 阅读顺序 |
 | **PROGRESS.md** | 现状总表加一行（带证据：run 号 / 真机输出），踩坑表加新坑，下一步改状态 |
-| **FULL-SOURCE.md** | 新文件 → A 节全文；改了既有文件 → B 节 diff 重新生成；然后跑 `python3 verify_full_source.py` 必须 **18/18 通过** |
 | **SOURCES.md** | 只改仓库/分支/sha；文件清单若有新增，补一行 |
 
 **判据（写完自查）**：
 1. 一个**没看过代码的人**，只看 PORTING.md，能不能说出「数据从哪走到哪、每层在干什么、为什么这么切」？
-2. FULL-SOURCE.md 的校验脚本还过不过（`18/18`）？
 3. §8 的 ❌ 里有没有应该已经划掉的（别留着过时的话）？
 4. 三份文档之间有没有矛盾（**同一件事只写一处，别处引过去**）？
 
 **提交上游前的最终形态**：PORTING.md 就是那份"这项改动是什么、为什么、怎么做的"说明文档（**先读这篇**），
-FULL-SOURCE.md 是可复现的全部源码，PROGRESS.md 是证据台账。三者一起提交。
+源码树（`runtime/`）就是要 review 的代码本身，PROGRESS.md 是证据台账。两者一起提交。

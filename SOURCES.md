@@ -2,7 +2,7 @@
 
 > 更新：2026-12-28 · 记录「源码在哪、改了哪些、怎么编、怎么测」。
 > **先看讲解**（为什么这么移植、怎么剥壳、四层接口）→ [PORTING.md](<PORTING.md>)。
-> **要照着重建整个实现**（新增文件全文 + 既有文件 diff）→ [FULL-SOURCE.md](<FULL-SOURCE.md>)。
+> **要照着 review / 重建**：源码树在本仓库 `runtime/third_party/aarchx/`（AArchX 移植层）与 `runtime/x86/`（桥）。
 > 进度/里程碑见 [PROGRESS.md](<PROGRESS.md>)。
 
 > **最新增量（2026-12-28，里程碑 67–72 + 三端验证补记）**：本轮新增/更新
@@ -25,7 +25,7 @@
 
 - 代码在两个公开 fork 的分支上：Machlator 的 `x86-package`、AArchX 的 `android-port`。
 - 开发期间还有一份私有的工作主仓库（文档+源码快照），这里的内容同步自它；对 review 而言不需要它。
-- 本仓库目录：`README.md`、`PORTING.md`、`PROGRESS.md`、`FULL-SOURCE.md`、`SOURCES.md`、`PROJECT-PLAN.md`、`aarchx/ANDROID-PORT-STATUS.md`、`aarchx/STRIP-LIST.md`。
+- 本仓库目录：`README.md`、`PORTING.md`、`PROGRESS.md`、`SOURCES.md`、`PROJECT-PLAN.md`、`aarchx/ANDROID-PORT-STATUS.md`、`aarchx/STRIP-LIST.md`，以及源码树 `runtime/third_party/aarchx/`、`runtime/x86/`。
 
 ## 1. 仓库与分支
 

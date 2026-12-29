@@ -1,7 +1,7 @@
 # Machlator x86_64 翻译层 · 文档入口
 
 给 Machlator 加一条 **x86_64 → arm64 翻译前端**，让纯 Intel 的 Mac 游戏也进"能起就起"的池子。
-这个目录是这一路的工作现场（不是 git 仓库——真正的提交在 GitHub fork 上，见 [SOURCES.md](<SOURCES.md>)）。
+这个仓库是公开的工程文档 + 剥离出来的源码树。
 
 > **状态**：这是工程开发过程中的文档（工作笔记，**工程版，可能有 bug/笔误/数字过时**）。
 > **代码**：公开 fork 的 `x86-package` 分支 —— https://github.com/a3080499571-cell/Machlator
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 1 | **[PORTING.md](<PORTING.md>)** | **移植讲解**：为什么这么移植、怎么剥壳、五层架构、四个接口点、完整调用链、决策表、坑、阅读顺序 | **先读这篇** |
 | 2 | [PROGRESS.md](<PROGRESS.md>) | 做到哪了：里程碑表（带证据：run 号 / 真机输出）、踩坑、下一步 | 想知道"现在什么状态" |
-| 3 | [FULL-SOURCE.md](<FULL-SOURCE.md>) | 完整源码：A 新增文件全文 / B 既有文件 diff / C Machlator 侧 / D 镜像源与构建 / E 重建验证 | 要照着重建、要 review |
+| 3 | `runtime/third_party/aarchx/` · `runtime/x86/` | **剥离出来的源码树**：AArchX → Android 的移植层（28 个 .c/.s + 40 个头 + `macho2elf.py` + LICENSE）与 x86 桥（`x86_bridge.cpp`、`x86_sig.hpp`），即 Machlator fork `x86-package` 里 vendored 的那一份 | 要照着 review / 重建 |
 | 4 | [SOURCES.md](<SOURCES.md>) | 源码位置：仓库/分支/sha、文件清单、构建与测试命令 | 要 clone / 要跑 |
 | 5 | [aarchx/STRIP-LIST.md](<aarchx/STRIP-LIST.md>) · [aarchx/ANDROID-PORT-STATUS.md](<aarchx/ANDROID-PORT-STATUS.md>) | AArchX 剥离清单（留/丢）、逐文件状态 | 要看 AArchX 那侧的细节 |
 | — | [PROJECT-PLAN.md](<PROJECT-PLAN.md>) | 当初的方案（**Cross86 路线，已放弃**；顶部有"方案 vs 实际"对照） | 只想看历史 |
@@ -26,11 +26,6 @@
 ## 维护约定
 
 每做完一步能验证的进展，按 **[PORTING.md §10](<PORTING.md>)** 的清单立刻改文档：
-PORTING（§8 挪状态 / 新接口点 / 新坑 / 决策 / 阅读顺序）→ PROGRESS → FULL-SOURCE（重生成 diff 并跑 `verify_full_source.py` 到 28/28）→ SOURCES。
+PORTING（§8 挪状态 / 新接口点 / 新坑 / 决策 / 阅读顺序）→ PROGRESS → SOURCES；源码树在 `runtime/`。
 写完自查 4 条（PORTING.md §10）。
 
-## 校验
-
-```bash
-python3 verify_full_source.py      # FULL-SOURCE.md 里 28 段 diff 能 patch 回原文 → 28/28 OK
-```
