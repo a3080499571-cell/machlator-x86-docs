@@ -22,10 +22,3 @@
 
 已做到：真机跑通 x86_64 Mach-O、syscall（100 个 case，含文件/目录/网络/信号/线程/时间/fcntl/ioctl/poll/getcwd + kqueue/kevent64、Mach trap、sendmsg/recvmsg、readv/writev；Darwin 的 sockopt/fcntl/ioctl 号与 flag 已映射）、TSO 三档、ABI 桥、导入绑定（间接符号表 + chained fixups + classic rebase）、数据符号、`LC_LOAD_DYLIB`（`@rpath` + 递归依赖链，dylib import 带 slide）、**LC_MAIN 真实入口**（寄存器传 argc/argv/envp/apple/progvars + exit stub）、**commpage**（Linux 映射到 0x7fffffe00000）、**C++ 静态构造器**、**Mach trap 常用子集**、**签名层（类型推导 + 结构体 + 回调 + 变参 + long double）**、**ObjC 消息桥**（msgSend / super / stret / fpret / `Super_stret`/`Super2_stret` / forwardingTarget / `__objc_classlist` 类注册 / category+protocol / `+load` / block 桥）、**C++ / ObjC 异常**（Itanium unwinder：`__unwind_info` + LSDA + landing pad，catch 基类）、**磁盘翻译缓存**（`thnlsz`），并打进 APK。
 **还没有跑过真正的 x86 游戏**；ObjC 的 category（`__objc_catlist`）/ protocol（`__objc_protolist`）/ `forwardInvocation:`（慢转发，里程碑 75）都已做；tier（分层编译）在 Android 上由计数器触发驱动（里程碑 87–89），PSC 间接跳转缓存已扩到 64 列（90–91，+1.36%），PSC 池泄漏已修（93）；superblock 嵌套布局已实现（`OCERZ_TIER_NEST`，默认关，94）；之后把 5 项测试全量跑到云端全绿：BiNit 全量 1,687,916 条 FAIL 0（99，修 3 个真 bug）、bintests 57/57 个 64 位 PE FAIL 0 + 新增 64 位单指令 interp-vs-JIT 差分 `tests/diff64.c`（1,623,601 条 DIFF 0，100）、FOCACCIA 语料 216→374（362 条 FAIL 0，101）、`actions/cache` 缓存语料（102，最终 run 52386587574）。详见 PORTING.md §8 与 [PROGRESS.md](<PROGRESS.md>)。
-
-## 维护约定
-
-每做完一步能验证的进展，按 **[PORTING.md §10](<PORTING.md>)** 的清单立刻改文档：
-PORTING（§8 挪状态 / 新接口点 / 新坑 / 决策 / 阅读顺序）→ PROGRESS → SOURCES；源码树在 `runtime/`。
-写完自查 4 条（PORTING.md §10）。
-
