@@ -1,5 +1,11 @@
 # Machlator x86_64 翻译层 · 文档入口
 
+> **笔记（2026-12-30）**：这份文档是 **Machlator 视角** 的工程记录（当前状态）。
+> **移植项目本身现在在独立仓库：[a3080499571-cell/AArchX-Android](https://github.com/a3080499571-cell/AArchX-Android)**
+> （LGPL-2.1，含源码树、`docs/android.md`、`docs/TRACKING.md`、`tests/android/`）。
+> 这里保留的是当时的文档与剥离出来的旧快照；新工作去新仓库。
+
+
 给 Machlator 加一条 **x86_64 → arm64 翻译前端**，让纯 Intel 的 Mac 游戏也进"能起就起"的池子。
 这个仓库是公开的工程文档 + 剥离出来的源码树。
 
